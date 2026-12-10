@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /demo.html
 
-Sitemap: https://YOURDOMAIN.com/sitemap.xml
+Sitemap: https://uveshraza001.github.io/digivepar-site/sitemap.xml
