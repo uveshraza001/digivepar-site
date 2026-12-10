@@ -1,7 +1,7 @@
 /* EDIT PRICES, PHONES AND SERVICES HERE. Every page reads this file. */
 window.DV = {
-  whatsapp: "918511715050",
-  phones: ["+91 85117 15050", "+91 78028 85910"],
+  whatsapp: "918780611515",
+  phones: ["+91 87806 11515"],
   offerEnds: "2027-05-31",
   email: "",            /* e.g. "hello@yourdomain.com". Leave empty to hide. */
   reviewUrl: "",        /* your Google review link. Leave empty to hide. */
