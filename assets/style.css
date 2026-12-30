@@ -197,3 +197,7 @@ dialog.cb::backdrop{background:rgba(11,27,58,.55)}
 .cbhead .x{background:none;border:0;font-size:1.2rem;cursor:pointer;min-width:44px;min-height:44px;color:var(--soft)}
 @media (max-width:560px){#free-preview .pair{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:no-preference){.wafab{transition:transform .15s}.wafab:hover{transform:translateY(-2px)}}
+.dock{display:none!important}
+.prose p .btn{margin:6px 8px 6px 0}.prose ol,.prose ul{padding-left:1.3em}.prose li{margin:6px 0}
+#about p{max-width:60ch}
+.prose ul{list-style:disc}.prose ol{list-style:decimal}
