@@ -3,6 +3,7 @@ window.DV = {
   whatsapp: "918780611515",
   phones: ["+91 87806 11515"],
   offerEnds: "2027-05-31",
+  formKey: "",          /* Free key from web3forms.com. Entries are emailed to the address you register there. Empty = WhatsApp only. */
   email: "",            /* e.g. "hello@yourdomain.com". Leave empty to hide. */
   reviewUrl: "",        /* your Google review link. Leave empty to hide. */
   analyticsToken: "",   /* Cloudflare Web Analytics token. Leave empty to keep analytics off. */
