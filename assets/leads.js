@@ -18,13 +18,14 @@
   const live = Date.now() <= new Date(D.offerEnds + "T23:59:59+05:30").getTime();
   const days = Math.max(0, Math.ceil((new Date(D.offerEnds + "T23:59:59+05:30").getTime() - Date.now()) / 864e5));
 
-  /* 1. Launch offer bar with the real days left */
-  if (live) {
-    const bar = el("div", "offerbar");
-    bar.setAttribute("role", "note");
-    const t = el("span", "", `Launch offer: ${rs(D.launch.setup)} setup + ${rs(D.launch.monthly)} a month. ${days} ${days === 1 ? "day" : "days"} left to join.`);
+  /* 1. Launch offer, shown in the top utility strip with the real days left */
+  const slot = $(".utility .wrap > span");
+  if (live && slot) {
+    slot.textContent = "";
+    slot.classList.add("promo");
+    const b = el("b", "", "Launch offer"), t = el("span", "", ` ${rs(D.launch.setup)} setup + ${rs(D.launch.monthly)}/month`), d = el("span", "days", `${days} ${days === 1 ? "day" : "days"} left`);
     const a = el("a", "", "Get a free preview"); a.href = (document.body.dataset.home ? "" : "index.html") + "#free-preview";
-    bar.append(t, a); document.body.prepend(bar);
+    slot.append(b, t, d, a);
   }
 
   /* 2. Floating WhatsApp button (desktop) */
