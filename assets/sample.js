@@ -12,7 +12,12 @@
   (window.DVIndustries ? window.DVIndustries.list : []).forEach(x => { if (x.items) T[x.k] = x; });
   const label = k => { const x = window.DVIndustries && window.DVIndustries.list.find(y => y.k === k); return x ? x.n : k; };
   const icon = n => window.dvIcon(n);
-  const pic = (o, i) => o.photos && o.photos[i] ? `<img src="${o.photos[i]}" alt="">` : window.DVArt(o.type, i, o.color);
+  const pic = (o, i) => {
+    if (o.photos && o.photos[i]) return `<img src="${o.photos[i]}" alt="">`;
+    const n = (window.DVPhotos || {})[o.type];
+    if (n) return `<img src="assets/photos/${o.type}-${i % n}.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">`;
+    return window.DVArt(o.type, i, o.color);
+  };
   function resolve(o) { const t = T[o.type] || T.shop; return { type: T[o.type] ? o.type : "shop", t, name: (o.name || "").trim() || t.demo, area: (o.area || "").trim() || "Adajan, Surat", color: /^#[0-9a-f]{6}$/i.test(o.color || "") ? o.color : t.color, photos: o.photos || [] }; }
   function body(raw) {
     const o = resolve(raw), t = o.t, n = esc(o.name), a = esc(o.area), initial = esc((o.name.match(/\p{L}|\p{N}/u) || ["D"])[0].toUpperCase());
