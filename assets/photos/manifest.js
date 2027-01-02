@@ -2,6 +2,9 @@
    then list how many each type has here, for example:  salon: 4, clinic: 3
    Types with no entry keep the drawn pictures. Use only photos you are allowed to use commercially. */
 window.DVPhotos = {
+  mobile: 4,
+  pharmacy: 4,
+  bakery: 3,
   repair: 4,
   gym: 4,
   grocery: 4,
