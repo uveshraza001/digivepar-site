@@ -13,3 +13,10 @@ window.DVPhotos = {
   clinic: 4,
   care: 4
 };
+
+/* Types that reuse another type's photos, as [type, first picture]. Only where the scene genuinely fits. */
+window.DVPhotoAlias = { diamond: ["jewel", 1], sweets: ["food", 1], catering: ["food", 2], school: ["coach", 1], skill: ["coach", 3], service: ["repair", 1] };
+window.DVPhotoUrl = function (type, i) {
+  var a = window.DVPhotoAlias[type], t = a ? a[0] : type, n = window.DVPhotos[t];
+  return n ? "assets/photos/" + t + "-" + (((a ? a[1] : 0) + i) % n) + ".jpg" : "";
+};

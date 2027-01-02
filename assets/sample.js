@@ -14,8 +14,8 @@
   const icon = n => window.dvIcon(n);
   const pic = (o, i) => {
     if (o.photos && o.photos[i]) return `<img src="${o.photos[i]}" alt="">`;
-    const n = (window.DVPhotos || {})[o.type];
-    if (n) return `<img src="assets/photos/${o.type}-${i % n}.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">`;
+    const u = window.DVPhotoUrl ? window.DVPhotoUrl(o.type, i) : "";
+    if (u) return `<img src="${u}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">`;
     return window.DVArt(o.type, i, o.color);
   };
   function resolve(o) { const t = T[o.type] || T.shop; return { type: T[o.type] ? o.type : "shop", t, name: (o.name || "").trim() || t.demo, area: (o.area || "").trim() || "Adajan, Surat", color: /^#[0-9a-f]{6}$/i.test(o.color || "") ? o.color : t.color, photos: o.photos || [] }; }
